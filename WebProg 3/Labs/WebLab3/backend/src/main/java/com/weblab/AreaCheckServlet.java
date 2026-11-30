@@ -1,33 +1,45 @@
 package com.weblab;
 import java.io.PrintWriter;
 import java.io.IOException;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/AreaCheckServlet")
 public class AreaCheckServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        Double x = Double.parseDouble(request.getParameter("x"));
-        Double y = Double.parseDouble(request.getParameter("y"));
-        Double r = Double.parseDouble(request.getParameter("r"));
-        Boolean hit;
+        // сервлет вызывается только через ControllerServlet (forward), напрямую - нельзя
+        if (request.getAttribute(RequestDispatcher.FORWARD_REQUEST_URI) == null) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+
+        double x, y, r;
+        boolean hit;
+
+        // разбор параметров: пустое значение или не число -> страница с ошибкой
+        try {
+            x = Double.parseDouble(request.getParameter("x").trim().replace(",", "."));
+            y = Double.parseDouble(request.getParameter("y").trim().replace(",", "."));
+            r = Double.parseDouble(request.getParameter("r").trim().replace(",", "."));
+        } catch (NumberFormatException | NullPointerException e) {
+            sendError(request, response, "format");
+            return;
+        }
 
         // validation
 
-        if (!(x > -5 && x < 3 )) {sendError(request, response, "x"); return;}
-        if (!(y > -5 && y < 5 )) {sendError(request, response, "y"); return;}
+        if (!(x >= -5 && x <= 3 )) {sendError(request, response, "x"); return;}
+        if (!(y >= -5 && y <= 5 )) {sendError(request, response, "y"); return;}
         if (!(r == 1 || r == 1.5 || r == 2 || r == 2.5 || r == 3)) {sendError(request, response, "r"); return;}
 
 
-        if (calc(x, y, r)) { // валидация
-            hit = true;
-        } else {hit = false;}
+        hit = calc(x, y, r);
 
         String time = java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
@@ -35,18 +47,18 @@ public class AreaCheckServlet extends HttpServlet {
 
         ServletContext context = getServletContext();
         synchronized (context) {
+            @SuppressWarnings("unchecked")
             java.util.List<Result> results =
                     (java.util.List<Result>) context.getAttribute("results");
             if (results == null) {
-                results = new java.util.ArrayList<>();
+                // CopyOnWriteArrayList: index.jsp читает список, пока другие запросы в него пишут
+                results = new java.util.concurrent.CopyOnWriteArrayList<>();
                 context.setAttribute("results", results);
             }
             results.add(result);
         }
 
-        //request.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html");
-        // response.setContentType("text/html; charset=UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
         PrintWriter writer = response.getWriter();
         String ctx = request.getContextPath();
 
@@ -86,13 +98,12 @@ public class AreaCheckServlet extends HttpServlet {
 
     private void sendError(HttpServletRequest req, HttpServletResponse resp, String param) throws ServletException, IOException {
         String range = null;
-        if ("x".equals(param)) range = "(-5; 3)";
-        if ("y".equals(param)) range = "(-5; 5)";
+        if ("x".equals(param)) range = "[-5; 3]";
+        if ("y".equals(param)) range = "[-5; 5]";
         if ("r".equals(param)) range = "{1, 1.5, 2, 2.5, 3}";
 
-        //request.setCharacterEncoding("UTF-8");
-        resp.setContentType("text/html");
-        // response.setContentType("text/html; charset=UTF-8");
+        resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        resp.setContentType("text/html; charset=UTF-8");
         PrintWriter writer = resp.getWriter();
         String ctx = req.getContextPath();
 
@@ -100,10 +111,12 @@ public class AreaCheckServlet extends HttpServlet {
         writer.println("<html lang=\"ru\"><head><meta charset=\"UTF-8\"><title>Результат</title>");
         writer.println("<link rel=\"stylesheet\" href=\"" + ctx + "/css/style.css\"></head><body>");
 
-        writer.println(String.format("<p>Ошибка: %s вне диапазона %s </p>", param, range));
-        writer.println("<a href=\"" + ctx + "/Controller\">Новый запрос</a>");
-
-        writer.println("<a href=\"" + ctx + "/Controller\">Новый запрос</a>");
+        if ("format".equals(param)) {
+            writer.println("<p>Ошибка: X, Y и R должны быть числами</p>");
+        } else {
+            writer.println(String.format("<p>Ошибка: %s вне диапазона %s </p>", param, range));
+        }
+        writer.println("<a href=\"" + ctx + "/ControllerServlet\">Новый запрос</a>");
         writer.println("</body></html>");
     }
 

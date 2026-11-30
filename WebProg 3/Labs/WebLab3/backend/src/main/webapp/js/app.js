@@ -11,18 +11,18 @@ function getSelectedR() {
   return checked.length === 1 ? Number(checked[0].value) : null;
 }
 
-function createRCheckboxes() {
-  const box = document.getElementById("r");
-  const values = [1, 1.5, 2, 2.5, 3];
-  values.forEach(function (v, i) {
-    box.innerHTML += `<input type="checkbox" id="${v}r" class="r" name="r" value="${v}"${i === 0 ? " checked" : ""}>
-                      <label for="${v}r">${v}</label>`;
-  });
+function initRCheckboxes() {
+  const boxes = document.querySelectorAll('input[name="r"]');
+  // отмечаем R последней проверки, а если её нет, то R = 1
+  const initial = (typeof lastR !== "undefined" && lastR !== null) ? lastR : 1;
 
-  document.querySelectorAll('input[name="r"]').forEach(function (cb) {
+  boxes.forEach(function (cb) {
+    cb.checked = Number(cb.value) === initial;
+
+    // можно выбрать только один R
     cb.addEventListener("change", function () {
       if (cb.checked) {
-        document.querySelectorAll('input[name="r"]').forEach(function (other) {
+        boxes.forEach(function (other) {
           if (other !== cb) other.checked = false;
         });
       }
@@ -252,5 +252,5 @@ document.getElementById("pointForm").addEventListener("submit", function (e) {
 
 
 clock();
-createRCheckboxes();
+initRCheckboxes();
 drawScene();

@@ -54,10 +54,9 @@ header p {
 
 #myCanvas {
   background-color: lightgrey;
-  border: 1px solid black;
-  padding: 4%;
+  outline: 1px solid black; /* вместо border: рамка не входит в размеры canvas, и getBoundingClientRect совпадает с областью рисования */
   border-radius: 10px;
-  width: 310px
+  cursor: none;
 }
 
 body > div, body > form {

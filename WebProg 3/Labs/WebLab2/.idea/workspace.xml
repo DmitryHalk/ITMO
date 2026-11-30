@@ -5,62 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fb4183e1-7565-4f06-816b-052f9b15b4d1" name="Changes" comment="fixed">
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/WebLab2.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/jarRepositories.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/libraries/fastcgi_lib.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../WebLab2 — копия/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/lib/fastcgi-lib.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/src/main/java/com/weblab/Main.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/src/main/java/com/weblab/Params.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/src/main/java/com/weblab/ValidationException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/backend-1.0-SNAPSHOT-jar-with-dependencies.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/backend-1.0-SNAPSHOT.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/classes/com/weblab/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/classes/com/weblab/Params.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/classes/com/weblab/ValidationException.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.editorconfig" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/.name" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/WebLab1.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/404.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/LICENSE.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/css/style.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/favicon.ico" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/icon.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/icon.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/img/.gitkeep" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/js/app.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/js/vendor/.gitkeep" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/robots.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/site.webmanifest" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/webpack.common.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/webpack.config.dev.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/frontend/webpack.config.prod.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/httpd-root/conf/httpd-conf.conf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/httpd-root/conf/httpd.conf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/report/report.docx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2 — копия/report/report.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../WebLab2old/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../WebLab2old/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/weblab/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/weblab/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/httpd-root/conf/httpd-conf.conf" beforeDir="false" afterPath="$PROJECT_DIR$/httpd-root/conf/httpd-conf.conf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/httpd-root/conf/httpd.conf" beforeDir="false" afterPath="$PROJECT_DIR$/httpd-root/conf/httpd.conf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

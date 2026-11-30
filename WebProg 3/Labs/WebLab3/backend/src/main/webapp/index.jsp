@@ -17,8 +17,8 @@
   <meta property="og:image" content="">
   <meta property="og:image:alt" content="">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
 
   <link rel="manifest" href="site.webmanifest">
@@ -45,14 +45,19 @@
 <form id="pointForm" method="post" action="ControllerServlet">
   <div>
     <label for="x">X:</label>
-    <input id="x" name="x" type="text" placeholder="values (-5, 3)" required>
+    <input id="x" name="x" type="text" placeholder="(-5 ... 3)" required>
   </div>
   <div>
     <label for="y">Y:</label>
-    <input id="y" name="y" type="text" placeholder="values (-5...5)" required>
+    <input id="y" name="y" type="text" placeholder="(-5 ... 5)" required>
     <div id="error"></div>
   </div>
   <div id="r">R:
+    <input type="checkbox" id="r1" name="r" value="1"><label for="r1">1</label>
+    <input type="checkbox" id="r15" name="r" value="1.5"><label for="r15">1.5</label>
+    <input type="checkbox" id="r2" name="r" value="2"><label for="r2">2</label>
+    <input type="checkbox" id="r25" name="r" value="2.5"><label for="r25">2.5</label>
+    <input type="checkbox" id="r3" name="r" value="3"><label for="r3">3</label>
   </div>
   <div>
     <input id="send" type="submit" value="Submit">
@@ -77,6 +82,7 @@
     </tr>
 
     <%
+      @SuppressWarnings("unchecked")
       List<Result> results = (List<Result>) application.getAttribute("results");
       int n = 1;
       if (results != null) {
@@ -97,7 +103,10 @@
 
     </tbody>
   </table>
-  <div><input  id="button_clear" type="button" value="Clear"><br></div>
+  <form method="post" action="ControllerServlet">
+    <input type="hidden" name="action" value="clear">
+    <input id="button_clear" type="submit" value="Clear">
+  </form>
 </div>
 
 <!--<form>-->
@@ -116,6 +125,8 @@
       {x: <%= item.getX() %>, y: <%= item.getY() %>, r: <%= item.getR() %>, hit: <%= item.isHit() %>},
     <% } } %>
   ];
+  // R последней проверки: форма откроется с тем же радиусом, и точка сразу будет видна
+  const lastR = <%= (results != null && !results.isEmpty()) ? String.valueOf(results.get(results.size() - 1).getR()) : "null" %>;
 </script>
 <script src="js/app.js"></script>
 </body>
