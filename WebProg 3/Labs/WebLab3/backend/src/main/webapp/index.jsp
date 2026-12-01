@@ -31,7 +31,7 @@
 <header>
   <p id="FIO"> <a class="yel_text" href="https://isu.ifmo.ru/pls/apex/f?p=2437:7:104703426743199:::::" target="_blank">ФИО: Халкечев Дмитрий Артурович</a></p>
   <p class="yel_text">Группа: P3209</p>
-  <p>Вариант: 12651</p>
+  <p>Вариант: 320965</p>
   <div id="clock"></div>
 </header>
 
@@ -50,7 +50,7 @@
   <div>
     <label for="y">Y:</label>
     <input id="y" name="y" type="text" placeholder="(-5 ... 5)" required>
-    <div id="error"></div>
+
   </div>
   <div id="r">R:
     <input type="checkbox" id="r1" name="r" value="1"><label for="r1">1</label>
@@ -61,6 +61,7 @@
   </div>
   <div>
     <input id="send" type="submit" value="Submit">
+    <span id="error"></span>
     <span id="status"></span>
   </div>
 </form>
@@ -82,7 +83,6 @@
     </tr>
 
     <%
-      @SuppressWarnings("unchecked")
       List<Result> results = (List<Result>) application.getAttribute("results");
       int n = 1;
       if (results != null) {
@@ -109,15 +109,7 @@
   </form>
 </div>
 
-<!--<form>-->
-<!--  <input  id="remove_text" type="text" placeholder="removeByNumberRow">-->
-<!--  <input type="button" id="remove_btn" value="OK">-->
-<!--</form>-->
-
-
-
 <!--<div id="clock"></div>-->
-
 
 <script>
   const points = [

@@ -24,10 +24,7 @@ public class ControllerServlet extends HttpServlet {
 
             // кнопка Clear: удаляем список результатов из контекста приложения
             if ("clear".equals(request.getParameter("action"))) {
-                ServletContext context = getServletContext();
-                synchronized (context) {
-                    context.removeAttribute("results");
-                }
+                getServletContext().removeAttribute("results");
                 response.sendRedirect(request.getContextPath() + "/ControllerServlet");
                 return;
             }

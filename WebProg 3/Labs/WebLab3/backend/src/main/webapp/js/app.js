@@ -14,17 +14,19 @@ function getSelectedR() {
 function initRCheckboxes() {
   const boxes = document.querySelectorAll('input[name="r"]');
   // отмечаем R последней проверки, а если её нет, то R = 1
-  const initial = (typeof lastR !== "undefined" && lastR !== null) ? lastR : 1;
+  const initial = lastR !== null ? lastR : 1;
 
   boxes.forEach(function (cb) {
     cb.checked = Number(cb.value) === initial;
 
     // можно выбрать только один R
-    cb.addEventListener("change", function () {
+    cb.addEventListener("change", function () { // снимаем галочки с остальных
       if (cb.checked) {
-        boxes.forEach(function (other) {
-          if (other !== cb) other.checked = false;
-        });
+        for (const other of boxes) {
+          if (other !== cb) {
+            other.checked = false;
+          }
+        }
       }
       drawScene();
     });
@@ -97,7 +99,6 @@ function drawAxes() {
 }
 
 function drawPoints() {
-  if (typeof points === "undefined") return;
 
   const R = getSelectedR();
   if (R === null) return;
